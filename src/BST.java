@@ -198,4 +198,51 @@ public class BST<T extends Comparable> {
     }
     public Integer getHeight() { return calcTreeHeight(root); }
 
+    //Start of my contributions
+    /**
+     *
+     * @param low
+     * @param high
+     */
+    public ArrayList<T> traverseBetween(T low, T high) {
+        //Create the array list to be returned
+        ArrayList<T> finalResult = new ArrayList<>();
+        //run through everything
+        recursiveTraverse(low,high,root,finalResult);
+        //return the result
+        return finalResult;
+    }
+
+    /**
+     *
+     * @param low
+     * @param high
+     * @param curr
+     * @param tempArray
+     */
+    private void recursiveTraverse(T low, T high, Node<T> curr, ArrayList<T> tempArray) {
+        if (curr == null) {
+            return;
+        }
+        //make a 2 comparing values for checks
+        int compareLow = curr.getData().compareTo(low);
+        int compareHigh = curr.getData().compareTo(high);
+
+
+
+
+        /*
+
+        //check if current node is either smaller than low or higher than high
+        if (compareLow >= 0 && compareHigh <= 0) {
+            //Add the node to the array
+            tempArray.add(curr.getData());
+
+            //recursively traverse to the left and to the right
+            recursiveTraverse(low, high, curr.getLeft(), tempArray);
+            recursiveTraverse(low, high, curr.getRight(), tempArray);
+        }
+         */
+    }
+
 }

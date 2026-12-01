@@ -28,7 +28,8 @@ public class Main {
         int option;
         int val;
         do {
-            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees: ");
+            //Add another option
+            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees, 5 - Traverse Between: ");
             option = scanner.nextInt();
             switch (option) {
                 case 0:
@@ -85,7 +86,21 @@ public class Main {
                     System.out.println("\nRecursively built tree:");
                     myRTree.printTree();
                     break;
+
+                //My contribution starts here
+                //New case for new function
+                case 5:
+                    System.out.println("Which values would you like to traverse (This is a Integer BST)? ");
+                    //prompt user for low input and high input
+                    System.out.println("Low: ");
+                    Integer low = scanner.nextInt();
+                    System.out.println("High: ");
+                    Integer high = scanner.nextInt();
+
+                    System.out.println("Printing traversal: ");
+                    System.out.println(myTree.traverseBetween(low,high)); //Call the new method I made
             }
+
         } while (option != 0);
     }
 }
