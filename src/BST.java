@@ -200,9 +200,9 @@ public class BST<T extends Comparable> {
 
     //Start of my contributions
     /**
-     *
-     * @param low
-     * @param high
+     * A basic method call to create an arraylist, call the helper function recursiveTraverse and then return the result
+     * @param low The lowest value to be traversed
+     * @param high The highest value to be traversed
      */
     public ArrayList<T> traverseBetween(T low, T high) {
         //Create the array list to be returned
@@ -214,13 +214,19 @@ public class BST<T extends Comparable> {
     }
 
     /**
-     *
-     * @param low
-     * @param high
-     * @param curr
-     * @param tempArray
+     * A helper method to traverse through the Binary Search Tree to find values from 'low' to 'high'
+     * @param low The lowest value to be traversed
+     * @param high The highest value to be traversed
+     * @param curr The current node being checked
+     * @param tempArray The array that the traversal is being stored in
      */
     private void recursiveTraverse(T low, T high, Node<T> curr, ArrayList<T> tempArray) {
+        //check to make sure valid numbers are passed through
+        if (low.compareTo(high) > 0) {
+            return; //not valid low and high
+        }
+
+        //Check to make sure current node exists
         if (curr == null) {
             return;
         }
@@ -228,21 +234,24 @@ public class BST<T extends Comparable> {
         int compareLow = curr.getData().compareTo(low);
         int compareHigh = curr.getData().compareTo(high);
 
-
-
-
-        /*
-
         //check if current node is either smaller than low or higher than high
         if (compareLow >= 0 && compareHigh <= 0) {
+            //recursively traverse to the left
+            recursiveTraverse(low, high, curr.getLeft(), tempArray);
+
             //Add the node to the array
             tempArray.add(curr.getData());
 
-            //recursively traverse to the left and to the right
-            recursiveTraverse(low, high, curr.getLeft(), tempArray);
+            //recursively traverse to the right
             recursiveTraverse(low, high, curr.getRight(), tempArray);
         }
-         */
+        else { //the nodes data is either too big or too small
+            if (compareLow < 0) { //If the nodes data was too small
+                recursiveTraverse(low, high, curr.getRight(), tempArray); //run again using its larger child node
+            }
+            else { //the nodes data was too big
+                recursiveTraverse(low, high, curr.getLeft(), tempArray);
+            }
+        }
     }
-
 }
