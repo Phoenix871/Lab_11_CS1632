@@ -224,4 +224,37 @@ class BSTTest {
         }
     }
 
+    //My Contribution
+
+    /**
+     * A method to test traverseBetween and its helper method recursiveTraverse
+     */
+    @Test
+    public void traverseBetweenTest() {
+        //Create a BST object
+        BST<Integer> testTree = new BST<>();
+
+        //insert a handful of values
+        testTree.insert(50);
+        testTree.insert(24);
+        testTree.insert(41);
+        testTree.insert(68);
+        testTree.insert(70);
+        testTree.insert(6);
+        testTree.insert(15);
+
+        //The arraylist I expect to see if I enter low to be 20 and high to be 55
+        ArrayList<Integer> expectedResult = new ArrayList<>();
+        expectedResult.add(24); expectedResult.add(41); expectedResult.add(50);
+
+        //Check using assertions
+        assertEquals(50, testTree.getRoot().getData());
+        assertEquals(4, testTree.getHeight());
+        assertEquals(expectedResult, testTree.traverseBetween(20,55));
+
+        //what I wouldn't expect
+        expectedResult.add(68);
+        assertNotEquals(expectedResult, testTree.traverseBetween(20,55));
+    }
+
 }
